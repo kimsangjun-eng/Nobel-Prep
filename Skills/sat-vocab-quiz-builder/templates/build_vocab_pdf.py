@@ -16,7 +16,7 @@ for i, w in enumerate(words, start=1):
       <td class="num">{i}</td>
       <td class="word">{w['word']}</td>
       <td class="edef">{w['edef']}</td>
-      <td class="kdef">{w['kdef']} ({w['ensyn']})</td>
+      <td class="kdef">{w['kdef']}{' (' + w['ensyn'] + ')' if w.get('ensyn') else ''}</td>
     </tr>""")
 
 html = f"""<!DOCTYPE html>
