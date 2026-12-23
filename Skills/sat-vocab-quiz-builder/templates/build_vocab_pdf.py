@@ -24,7 +24,7 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <style>
-@page {{ margin: 0; size: 816px 1056px; }}
+@page {{ margin: 0; size: A4; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 body {{ font-family: Georgia, serif; background: white; color: #222; }}
 

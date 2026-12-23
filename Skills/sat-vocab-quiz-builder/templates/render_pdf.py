@@ -10,7 +10,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page()
     page.goto(f"file://{html_path}")
-    page.pdf(path=out_path, format="Letter", print_background=True)
+    page.pdf(path=out_path, format="A4", print_background=True)
     browser.close()
 
 print("wrote", out_path)
