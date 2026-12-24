@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nobel Prep — SAT Vocabulary Quiz A (Mock Test 173)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --navy:#1B2A4A; --navy2:#243660; --gold:#C9A84C; --gold2:#e8c56a;
+    --white:#FFFFFF; --off:#F7F8FA; --gray1:#E8EAF0; --gray2:#9AA0B2;
+    --gray3:#555D72; --green:#2D7D46; --green-bg:#EBF7EF;
+    --red:#C0392B; --red-bg:#FDECEA; --radius:10px;
+    --shadow:0 2px 12px rgba(27,42,74,0.10);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:var(--off); color:var(--navy); min-height:100vh; }
+  header { background:var(--navy); padding:18px 28px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
+  .logo { display:flex; align-items:center; gap:12px; }
+  .logo-badge { width:38px; height:38px; background:var(--gold); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; color:var(--navy); }
+  .logo-text h1 { font-size:16px; font-weight:700; color:var(--white); }
+  .logo-text p  { font-size:11px; color:var(--gold); margin-top:1px; }
+  .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+  .timer { background:rgba(255,255,255,0.12); color:var(--white); border-radius:8px; padding:7px 14px; font-family:'JetBrains Mono',monospace; font-size:15px; }
+  .quiz-badge { background:var(--gold); color:var(--navy); font-size:10px; font-weight:700; padding:3px 10px; border-radius:20px; letter-spacing:0.8px; }
+  .progress-bar-wrap { width:100%; height:3px; background:rgba(255,255,255,0.15); }
+  .progress-bar { height:3px; background:var(--gold); transition:width 0.4s ease; width:0%; }
+  .container { max-width:760px; margin:0 auto; padding:28px 20px 60px; }
+  .info-card { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 28px; margin-bottom:20px; border-top:3px solid var(--gold); }
+  .info-card h2 { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .info-card p  { font-size:13px; color:var(--gray3); margin-bottom:18px; }
+  .form-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .form-group { flex:1; min-width:180px; }
+  .form-group label { display:block; font-size:11px; font-weight:600; color:var(--gray3); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
+  .form-group input, .form-group select { width:100%; padding:10px 13px; border:1.5px solid var(--gray1); border-radius:7px; font-size:14px; font-family:'Inter',sans-serif; color:var(--navy); background:var(--off); outline:none; transition:border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus { border-color:var(--gold); background:var(--white); }
+  .instructions { background:var(--white); border-radius:var(--radius); padding:16px 20px; margin-bottom:20px; box-shadow:var(--shadow); font-size:13px; color:var(--gray3); border-left:3px solid var(--gold); line-height:1.7; }
+  .q-card { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 24px; margin-bottom:12px; border-left:4px solid var(--gray1); transition:border-color 0.2s; }
+  .q-card:focus-within { border-left-color:var(--gold); }
+  .q-card.correct   { border-left-color:var(--green); background:var(--green-bg); }
+  .q-card.incorrect { border-left-color:var(--red);   background:var(--red-bg); }
+  .q-header { display:flex; align-items:flex-start; gap:14px; margin-bottom:14px; }
+  .q-num { min-width:28px; height:28px; background:var(--navy); color:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; margin-top:2px; }
+  .q-num.correct   { background:var(--green); }
+  .q-num.incorrect { background:var(--red); }
+  .q-word { font-size:19px; font-weight:700; color:var(--navy); margin-bottom:2px; font-family:'JetBrains Mono',monospace; }
+  .q-text { font-size:13px; color:var(--gray3); }
+  .answer-input { width:100%; padding:10px 14px; border:1.5px solid var(--gray1); border-radius:7px; font-size:14px; font-family:'Inter',sans-serif; color:var(--navy); background:var(--off); outline:none; transition:border-color 0.2s; margin-top:10px; }
+  .answer-input:focus    { border-color:var(--navy); background:var(--white); }
+  .answer-input.correct  { border-color:var(--green); background:var(--green-bg); }
+  .answer-input.incorrect{ border-color:var(--red);   background:var(--red-bg); }
+  .answer-input:disabled { cursor:not-allowed; }
+  .feedback { margin-top:10px; padding:8px 12px; border-radius:6px; font-size:13px; display:none; }
+  .feedback.correct   { display:block; background:rgba(45,125,70,0.12); color:var(--green); }
+  .feedback.incorrect { display:block; background:rgba(192,57,43,0.10); color:var(--red); }
+  .submit-wrap { text-align:center; margin-top:28px; }
+  .submit-wrap p { font-size:12px; color:var(--gray2); margin-top:10px; }
+  .btn-primary { background:var(--gold); color:var(--navy); font-size:15px; font-weight:700; padding:14px 36px; border:none; border-radius:8px; cursor:pointer; transition:background 0.2s; }
+  .btn-primary:hover { background:var(--gold2); }
+  .btn-primary:disabled { opacity:0.5; cursor:not-allowed; }
+  .btn-secondary { background:var(--navy); color:var(--white); font-size:14px; font-weight:600; padding:12px 28px; border:none; border-radius:8px; cursor:pointer; }
+  #results-section { display:none; }
+  .results-card { background:var(--navy); border-radius:14px; padding:32px; text-align:center; color:var(--white); margin-bottom:20px; }
+  .score-ring { width:110px; height:110px; border-radius:50%; border:5px solid var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0 auto 18px; }
+  .score-ring .big   { font-size:30px; font-weight:700; color:var(--gold); }
+  .score-ring .denom { font-size:12px; color:var(--gray2); }
+  .results-card h2   { font-size:20px; font-weight:700; margin-bottom:4px; }
+  .results-card .sub { font-size:13px; color:var(--gray2); }
+  .pass-banner { margin-top:14px; padding:12px 20px; border-radius:8px; font-size:15px; font-weight:700; }
+  .pass-banner.pass { background:var(--green); color:var(--white); }
+  .pass-banner.fail { background:var(--red);   color:var(--white); }
+  .breakdown-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+  .breakdown-item { background:var(--white); border-radius:var(--radius); padding:14px; text-align:center; box-shadow:var(--shadow); }
+  .breakdown-item .val { font-size:20px; font-weight:700; }
+  .breakdown-item .lbl { font-size:11px; color:var(--gray2); margin-top:2px; text-transform:uppercase; }
+  .sheet-status { margin-top:12px; padding:10px 16px; border-radius:7px; font-size:13px; display:none; }
+  .sheet-status.sending { display:block; background:#EEF2FF; color:#3B5BDB; }
+  .sheet-status.success { display:block; background:var(--green-bg); color:var(--green); }
+  .sheet-status.error   { display:block; background:var(--red-bg);   color:var(--red); }
+  .results-actions { display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+  .progress-text { font-size:11px; color:var(--gray2); }
+  @media(max-width:560px){ .container{padding:16px 14px 50px;} header{padding:14px 16px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-badge">NP</div>
+    <div class="logo-text">
+      <h1>Nobel Prep</h1>
+      <p>SAT Vocabulary &middot; Mock Test 173 (R&amp;W)</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="timer" id="timer">00:00</div>
+    <div class="quiz-badge">VOCAB QUIZ A</div>
+    <div class="progress-text" id="progress-text">0 / 30 answered</div>
+  </div>
+</header>
+<div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+<div class="container">
+  <div class="info-card">
+    <h2>Student Information</h2>
+    <p>Enter your information before starting the quiz.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="student-name" placeholder="e.g. Kim Minjun">
+      </div>
+      <div class="form-group">
+        <label>Period / Class</label>
+        <select id="student-period">
+          <option value="">Select period</option>
+          <option>Period 1</option><option>Period 2</option>
+          <option>Period 3</option><option>Period 4</option>
+          <option>Period 5</option><option>Afternoon</option><option>Weekend</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>Directions:</strong> For each word below, type its meaning <strong>in Korean or English</strong>.
+    Pass standard: <strong>24/30 (80%) or above</strong>.
+    If you do not pass Quiz A, please retake with <strong>Quiz B</strong>.
+  </div>
+
+  <div id="quiz-form"></div>
+
+  <div class="submit-wrap">
+    <button class="btn-primary" id="submit-btn" onclick="submitQuiz()">Submit Quiz A</button>
+    <p>Once submitted, your answers cannot be changed.</p>
+  </div>
+
+  <div id="results-section">
+    <div class="results-card">
+      <div class="score-ring">
+        <span class="big" id="res-score">&mdash;</span>
+        <span class="denom">/ 30</span>
+      </div>
+      <h2 id="res-name">&mdash;</h2>
+      <p class="sub" id="res-period">&mdash;</p>
+      <div class="pass-banner" id="pass-banner">&mdash;</div>
+    </div>
+    <div class="breakdown-grid">
+      <div class="breakdown-item"><div class="val" id="bd-correct" style="color:var(--green)">&mdash;</div><div class="lbl">Correct</div></div>
+      <div class="breakdown-item"><div class="val" id="bd-wrong" style="color:var(--red)">&mdash;</div><div class="lbl">Incorrect</div></div>
+      <div class="breakdown-item"><div class="val" id="bd-pct">&mdash;</div><div class="lbl">Score %</div></div>
+    </div>
+    <div class="sheet-status" id="sheet-status"></div>
+    <div class="results-actions">
+      <button class="btn-secondary" onclick="reviewAnswers()">Review Answers</button>
+      <button class="btn-primary" onclick="retakeQuiz()">Retake Quiz A</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 기존 Google Sheet / Apps Script 웹앱(Mock Test 41부터 사용 중)을 재사용합니다.
+// quizId를 "42A"/"42B"로 구분해 같은 시트 안에서도 어느 Mock Test 결과인지 알 수 있게 했습니다.
+const SHEET_URL  = "https://script.google.com/macros/s/AKfycby0zkbo5tF7m0Xic3aagKH2pYwCOKselDjD8odu2qozlaA7t_joXTbuxIC5lZGUy_-xaQ/exec";
+const QUIZ_ID    = "173A";
+const PASS_SCORE = 24;
+const TOTAL_Q    = 30;
+
+// 정답은 SHA-256 해시로만 저장 (평문 노출 금지). 화면 표시용 뜻은 base64로만 보관하고
+// 채점 후에만 디코딩해서 보여줍니다.
+const questions = [
+  { id:1, word:"autobiography", hashes:["fac9a308e8e8f6a5f3c4c2dd66813e9b163a3a15d55306b023b4e5205af54a94", "f77b78e7fd6a09bfff820bf00d196bf37e6caf809b6e741a793d4db82489c4b1", "731a3bc348d8f64cd83760024d500096773fc651e9660a255aa9f5a16f538f2f"], displayB64:"7J6Q7ISc7KCEICAobWVtb2lyLCBsaWZlIHN0b3J5KQ==" },
+  { id:2, word:"nameless", hashes:["1f2ad8fa9e16e4d4b6163a47fdbcb57eab566b594f756badd6f0741d5cf79628", "2cfe77ac2c095ac4bf7dbcec8c0c3dc4ac51e3f72b4191940d592b17a77014ef", "e882bcaadb1e02e2020fd8774f86f6fccb1c1db63593f0fda63b88aaa2970afc", "2f183a4e64493af3f377f745eda502363cd3e7ef6e4d266d444758de0a85fcc8"], displayB64:"7J2066aE7J20IOyXhuuKlCwg7J2066aE7J2EIOuwne2eiOyngCDslYrripQgICh1bm5hbWVkLCBhbm9ueW1vdXMp" },
+  { id:3, word:"conformed", hashes:["cbdf211c331cca4408005f9836c03360e656dd0432f11c313668ab4c2366c5b8", "b83e49da4c7b72f7ab1d5da70a8c571a6d8d04f074902fb377e90acce16ba1c4", "4b7cbe19c963a8ad04632f71075523ef287ac45064ab7f6079db349d284b04b3", "3110c22206146a8c992d1db9e02834fd991d0b14a8b27d844bf9415613037ba2", "1885d53171ad94108e424da573568bc843349e29b06a28279c69ab8787742dd0"], displayB64:"65Sw656Q64ukLCDsiJzsnZHtlojri6QgIChjb21wbGllZCwgYWRoZXJlZCk=" },
+  { id:4, word:"modernist", hashes:["f9b6b308fbcfec26249023a0c5c325501a01b516785765ece58adb10ae7ad3e1", "3a163a593dfde813b0d98d974f783fadbc32bbae0704f7c3963b7887a3dd8ef0", "fe4af31ed179e281a83ea1114b0be487cf885bda3a7453c3de22b915ff6307ed", "774cdf08f6a80fc9dded9eea9e0937f9a1a89e34f448ab28d8930cc17fef803c"], displayB64:"66qo642U64uI7KaY7J2YLCDtmITrjIDso7zsnZjsnZggIChhdmFudC1nYXJkZSwgbW9kZXJuKQ==" },
+  { id:5, word:"expressionist", hashes:["e78aa52a63e66fe7d34791fc0b437d7ea2de2f48d9209925763562e39d09a349", "d1c99a5f0793c4bbcb1bf4b11f11b597d906eadc3766090161728572b6fd7c9c", "6fd23858b44291d0a51c76df5f6749786d39f60d0570985aabfb4efc6af855b6"], displayB64:"7ZGc7ZiE7KO87J2YIO2ZlOqwgCwg7ZGc7ZiE7KO87J2Y7J2YICAoZXhwcmVzc2l2ZSBhcnRpc3Qp" },
+  { id:6, word:"individualistic", hashes:["532a9fb9ed5bf87669de2beb6fcf5c71bc4358d34941bedf44ed96726f77057f", "9f08d5422c2addc1552d87899a0b30e7f005b75dfe74279472d5c7917a91f483", "32b038f4cc7a4fe3a8d22ad1e7893665d64af45ac8e174002107a26eec1004da", "c2720445a45267813688ff73fa188aa060c1b661aefaf1650d42f690697b5ab3", "0275fca08c216c77b2a122787b6491a6796ab293e4097e5d62162c0ed4910f08"], displayB64:"6rCc7ISx7KCB7J24LCDqsJzsnbjso7zsnZjsnZggICh1bmlxdWUsIGluZGVwZW5kZW50KQ==" },
+  { id:7, word:"negligible", hashes:["37e13565938816a31d294ef0338ba2d451f41e1b9b2326797cad2bc73377a44e", "68a5ea3f1b8272b23cdd832b324cbbcbb5122f199fc94d161abf392181dcbd8a", "b3ddfc112a734907253b8da76a6684211a5d2564ce153688d25f5a1007e10574", "8950abfda7b727630760dd35bcf5c3daa7631aff223a90f7728c0d2521dde10c"], displayB64:"66y07Iuc7ZWgIOunjO2VnCAgKGluc2lnbmlmaWNhbnQsIHRpbnkp" },
+  { id:8, word:"austerity", hashes:["15540ae21ffa8b95a6cc00fb2802223150418cfe82928ebdd17e13730eebb0af", "6f6c556fc89b020d62e3fbed01ad0768cbd3b2cae61248a71468aa4f55acbc44", "a960941451a1ae2f29b945c7c31c53683b656e5ee53bf4ea40e4ba796b0a7252", "4fcdcee1ae44c5a40671549701c17858f720d7041620a2102827a2c83d506ee8"], displayB64:"6ri07LaVLCDrgrTtlY0gIChjdXRiYWNrcywgYmVsdC10aWdodGVuaW5nKQ==" },
+  { id:9, word:"strategically", hashes:["4ca6fba94c3aa8df45b94ea293b534b50491cf27b68e851fad3bd263ffa2af43", "ea7adfc67c7dbfebbb067f8c08729856deec02e9022d1c9f5f20041a57a7633e", "2548a427f5f5dc14321f64b0fb671e35cecf4bd63c88abd740269f83a356283b", "0083289f36deda0724d899ac2d13042efaa70d38073e49780d2b30bce4dadca0"], displayB64:"7KCE65617KCB7Jy866GcICAodGFjdGljYWxseSwgZGVsaWJlcmF0ZWx5KQ==" },
+  { id:10, word:"underlined", hashes:["45c17cce97601780c6846b1689123322dceb0c0a6ea9fbb1156f0d8d7c59cc58", "58ebf44f18ec53a552d8c1b3e463874e7efa43263b8bb30d806a7186595454fd"], displayB64:"67CR7KSEIOy5nCAgKG1hcmtlZCB3aXRoIGEgbGluZSk=" },
+  { id:11, word:"assert", hashes:["63577116a887b9caa54ebf3eb41062cb582cf542d677d1eeb3d0357884321791", "5d52129144d1242334e553f0a36d281df372709183110de3182c0fe91663ab85", "8bd1031abc6a406931487ae1270ac5308b826ce36ffe2e14d62d876e628e7c53", "e5bbd132b1b64303e645af83828f4bd692b43cab5f194d20ed1325559d792ccf", "bb19bd5ca766c502c6c7e340bd420403c72b895a06e01adafeae8e8851515f6a", "9337910cbf0477b7cdac02ae1d60f9089609fb0cf33c0fb28cfb0a5b0c160c45", "f023a6ec65d3116679bc446cdcc7f49ff84c690343cb58b3e6cd48781a3f6810", "dd1b3c312cf7d816130354452e9629ce39355b0c534129dd26a08cd9a4502ede"], displayB64:"7KO87J6l7ZWY64ukLCDrgrTshLjsmrDri6QgIChzdGF0ZSBmaXJtbHksIGNsYWltKQ==" },
+  { id:12, word:"complicating", hashes:["396e5b4cc3393bb56c115d398ae18db119d69532b962444bb49b555c0440b5bc", "1ecf66eb257cdb84b38bcccf5aa0b72c08a22fa220db49d2577285e36cb3d9cd"], displayB64:"67O17J6h7ZWY6rKMIOunjOuTnOuKlCAgKG1ha2luZyBtb3JlIGNvbXBsZXgp" },
+  { id:13, word:"derive", hashes:["e8c43292b695ec0e5ddafcb6f8bfcb552bfbcc104f95a86755d080d055487a2c", "0a94fec13029e701a0e5c2f6ae0aba64bc74778284488f616678056cfe44188f", "1d73bae324735b5cee654440e9c4bfbd2f2716ec2465ab5e67bb2e9ec6c428c2", "cd393f2753d0f662ce838830e88cac7b72b4c7583bc92e5a769ce5d34113734d", "5193debfd5794111bc212a1faf35ce5c4560d1868ec74d7a8a63b0f793a9f2aa", "6b15320dd4830c01afa04016ec3cb04c90aa658151bb794502330e02930c9422", "e10e65c317b8f73635267c0dcc89b4b92632caf598772f88fa741d87a5ae9939", "c0ae42e176f93e01f53d389019e69f6f8ff5dae8f1b0e3d919a9a90ffa94178e", "19bf2c59ada7a9d31503397cce8b049a818399f00fcfa4f6696d4dfb91f6ef78", "9227323911976f47169afb521448a5be79b54050360d523bf037badbe5679204"], displayB64:"7Jyg656Y7ZWY64ukLCDtjIzsg53rkJjri6QgIChvcmlnaW5hdGUsIGNvbWUgZnJvbSk=" },
+  { id:14, word:"inconsistencies", hashes:["37d6f52a7f9ee686f0e5fdd53dbe8b978f9c73a6e98e32f5fc08362dd40be91f", "c8e052aa28ee7db1e37c4b8803500ec34fb588bf5759092e0d6f69ea871a40a5", "925a391b4af38b32a6a040ab81c6f6348cd1702d37b9a6293b15430d863adc8f", "21f4443f2c346726e0c039d922b1b7b1c9072a371c5ebb250ed89eb6704570d9"], displayB64:"67aI7J287LmYLCDruYTsnbzqtIDshLEgICh2YXJpYXRpb25zLCBkaXNjcmVwYW5jaWVzKQ==" },
+  { id:15, word:"brine", hashes:["9a3bad96e6a124fc820c27eb6840cae59d8d2b00bd67b2997bbae85421ef6b1a", "cb1370f2c8e526205801eba8dab3cd750acb4a9d52501a00d5d227891a5b05a1"], displayB64:"7IaM6riI66y8ICAoc2FsdCB3YXRlciwgc2FsdHdhdGVyKQ==" },
+  { id:16, word:"hue", hashes:["3935e9ab3ba254abda3d36537caf03099d8f87f771fa100615cf409a0160f2c6", "e02d7fca852ac60ed43f21a3d5032b58d9d13fe7719321284209ad753eba0814", "e9ee482d048d7b89f7040657d36780329e0f5b22336706fcbe4c7517fa5c1c9a"], displayB64:"7IOJ7KGwICAoc2hhZGUsIHRpbnQp" },
+  { id:17, word:"ecologist", hashes:["0b19e8da92aa184d50ba177ca5f56e1de1289b6222eb37d637bab6c1cf8c4192", "6f29d9babe88807d3876d63203099e96ce02eab4902ea25f7589e4fa6f2bcd23"], displayB64:"7IOd7YOc7ZWZ7J6QICAoZW52aXJvbm1lbnRhbCBzY2llbnRpc3Qp" },
+  { id:18, word:"mating", hashes:["6e68ac5255f1775b67bdae1b3f504f9493414c85269b6fdc24b38c174f91b94c", "7bd09a62869494736d95b46275ec6964d0ced653fbb60a5b3cd8c08629749709", "f9f5cf73e6038b91418b0f090fdaf9df1e9a40dc00799e42f837cc533864aeac"], displayB64:"7Ked7KeT6riwICAoYnJlZWRpbmcsIHBhaXJpbmcp" },
+  { id:19, word:"disproportionately", hashes:["3874d74b7c84128b2e91d119e110b7e70fb9ab2b8bed68c9126e1e036500ffa1", "02d02a35e362f3952d331259a019e51d5fe63e587c99e19ce989805442d13bb0", "2d67fe566538a79e885f2ca88effda93e30f8577100504e7575db1f06a51f22f", "5350312ab60888f44b791cce1afea889c5074fd6bf49ca9dc5a2a28969b8d8dc"], displayB64:"67aI6reg7ZiV7KCB7Jy866GcICAodW5lcXVhbGx5LCBleGNlc3NpdmVseSk=" },
+  { id:20, word:"monotonous", hashes:["5e255fae08708f0b27b47b3d324b14db9763c0ec914d1af5ccd582f64b823a60", "6aa063829be9a72e5e35bb9093afab9b3df1d128253cd0606313e92b666b6585", "dc61396243e54920c51c0d9d8d88847ee6a9f1c6b4b155a7367cc0c646de43d9", "8f68ea0282db37900c1a8360c30c1940c52076c880c2dfa946d42bb63170d204", "df46af756838aae290890d82d0f27848cdbf036500b7b15bec5a840f47b48638"], displayB64:"64uo7KGw66Gc7Jq0LCDsp4Dro6jtlZwgIChkdWxsLCByZXBldGl0aXZlKQ==" },
+  { id:21, word:"enlightened", hashes:["4ecf07435807851dedec830e558c4722f261c7d76de605ac36e762e81c57da91", "cd8ba14025de23acdcc7bb8a3b3e4a66e073ce337c73195cd1557fcc107c21a9", "97c7913978fcac1c99e5527fbebb746c5b4976d18c6706cbe635638a740f4e3f", "6ec14a106fa8650a53edc91a3a0481ad37ad6d9cc75824870459a3ee7be1d55b", "d95a843ec02eeded7d4c6737f74930ee85ecfffa6a4bcc3381747c8a14fc8d8e"], displayB64:"6rmo7Jqw7LmcLCDqs4Trqr3rkJwgIChpbmZvcm1lZCwgZWR1Y2F0ZWQp" },
+  { id:22, word:"conserve", hashes:["e076f00c68b6d23388844ac1fd11b3328183a850eaa79b0e2c3ff61a420e997e", "c2c05df7dc83ad8359e035e43cd7160a93a393697245a21c7f4d813bec140948", "519468b623537ff47db32a72c3342f83b3b71713da1dfcdcd58798243342c2fc", "30702a07f62665e123fb9e1a3cedd5931ed34aae9544e7409bec097d93212b3f", "566a515d1ba0698ac261054fbe18b2900e3f63151af04def8790b092a114ea6d", "cc6357309b8d296dcbcf35b7aa91c45b16b32583bb4d3388e3ca0b1f07b0ded3", "cb5195070b54c5ad248fe736df48dc198352051f04a57ce223980e1141befa68", "22b40d8260c5369f793ab0b0d189295694a19f472fbe1d68dee05bd7b966b96a", "ae3d4aeffd8d812536f16030d2e9f9254a35c8e20e385107001ce762a12175c6", "388a47346967b37cf928f9f555083b66b32de45aa15652d4135a62e000021a82", "157dca92e4250458339d4b835250d44c238f3355e1b7986195188ee434e9baff", "1daf82f62247f3a1d148c2d88b1828c9efa2d5f087d7059e98650aafe7afdea3"], displayB64:"7KCI7JW97ZWY64ukLCDrs7TsobTtlZjri6QgIChzYXZlLCBwcmVzZXJ2ZSk=" },
+  { id:23, word:"thermostat", hashes:["6ac8328627bba858d620de9fd8d15e2f2b1e26d0ba1d37b3f3218975cbf6bfb8", "271735bf2cbec5ce8644cd15ae429b0a05af81c302bd43b01b36bf76ec396f4a"], displayB64:"7Jio64+EIOyhsOygiOq4sCAgKHRlbXBlcmF0dXJlIGNvbnRyb2wp" },
+  { id:24, word:"categorized", hashes:["656fcc4db1f8bb0a109f94b62c826da312239af7114dec50a4c6a56585176c35", "0f8306ee62d9ea217ad48effeb5dd455007676461d9b49e950e442b56111f8fa", "24626cb1dc15eb7572c6a321d5663592c60f7926c9386e8a464e75178e4e9215", "db8cf3338c29849e56bf0b0c9aa8eeaa1a87d168f31979fd533e2ad9cd45a103"], displayB64:"67aE66WY65CcICAoY2xhc3NpZmllZCwgc29ydGVkKQ==" },
+  { id:25, word:"engulfed", hashes:["e3ad220c2fa4937a15c9c857d18a89fccaa0c5863b05bcefd2c22b1aa8949b37", "4031aa0de439d365aa1ddad05f0b7464ddaa433171c0db24aabbccd85a8fdd3e", "49725f99e61205eefe28d922e38f3fa98330a85ff0e1414d2bb738776fe71031", "709cd5d04df01a79ab3112126ef7591349307584662cbf3e155fcd3907a14eeb"], displayB64:"7IK87Lyc7KeELCDtnKnsi7jsnbggIChzd2FsbG93ZWQsIHN1cnJvdW5kZWQp" },
+  { id:26, word:"curator", hashes:["378db269266e96e0f18f8a865103262c3b38f74c5880f87f5dc563c970b99f33", "be02d7ef9bc40de8dbc6651f79b4e7a9c720618d6bb119af090a5aa263751d60", "dfa14b58a800cd11b6218991f9cdd08927d07744073cb0638a495bb60c10615c"], displayB64:"7YGQ66CI7J207YSwLCDsoITsi5wg6riw7ZqN7J6QICAoZXhoaWJpdGlvbiBtYW5hZ2VyKQ==" },
+  { id:27, word:"choreographer", hashes:["4429604102cf794b0282428c309dafde68bd3269344bdb6d8d129ebaeff7d65e", "6a941db282a019328b5e63c6e4d7372108688ae2e330632422e5a878359a94b9"], displayB64:"7JWI66y06rCAICAoZGFuY2UgZGVzaWduZXIp" },
+  { id:28, word:"ceremonial", hashes:["5b0dfe3c9f946d92ec2d68e4178c48c6cffe11102dcea1a051a17f51494cc01b", "14aa1aa0d34275e91c3901a042bb101aa85cc229fe76875ef8364172a57f6c49", "7920fdeff9c52c2497a0cb075b9d04b6e44aec5449c782b7eb36a93e2afc05eb", "b92231fc15698337333b5f92efba1256623a115a832bf4f7a265f3c17f8abc1a"], displayB64:"7J2Y7Iud7J2YLCDsnZjroYDsmqnsnZggIChyaXR1YWwsIGZvcm1hbCk=" },
+  { id:29, word:"dazzling", hashes:["19022c01ed0ef1a879ad8d55565bd08d97e107955ce22748b5ea19b739428e4b", "fa1cb122058ebae9eb79896d5c17748584b2d6e2cf0147672e7d7881f5420249", "2c4b40f3d135405ff91064c2c58aaba301e924e1f9d02e4492f34cff7fa144b3", "6255e14abc09aa5c8882cacc761f506793fe5f5b329ae23d38482ae8bd046e45", "d4017430f17fd10fbe2c3fbf549f91385ca58495480f0f2aefb686ebf4689bd2"], displayB64:"64iI67aA7IugLCDtmantmYDtlZwgIChicmlsbGlhbnQsIHN0dW5uaW5nKQ==" },
+  { id:30, word:"purposeful", hashes:["3bcbd73fcc0ba6e9346a7d88107eca8df9200fa0e3ccad7992992d45db4d1e0d", "ce1896fca3864d7ad645ca6eb723a74d315caf04de4011b046b1e6561952943c", "abada739f4f25ca074e4ef00d743baa649be6790d549b0548668f0ce26b88a7e", "2277d8c05881e3c9bbc5d03671bae0870ee0c117749976f7d85ec1289c57eb18", "891af2861ee601923b0126a5b4ef8b1742c7757e330a0dd230f95117dd91212a"], displayB64:"66qp7KCB7J20IOyeiOuKlCwg7J2Y64+E7KCB7J24ICAoZGVsaWJlcmF0ZSwgZGV0ZXJtaW5lZCk=" }
+];
+
+let timerInterval, seconds=0, submitted=false;
+function startTimer(){ timerInterval=setInterval(()=>{ seconds++; const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0'); document.getElementById('timer').textContent=`${m}:${s}`; },1000); }
+
+function buildQuiz(){
+  const form=document.getElementById('quiz-form');
+  questions.forEach(q=>{
+    const card=document.createElement('div'); card.className='q-card'; card.id=`card-${q.id}`;
+    card.innerHTML=`<div class="q-header"><div class="q-num" id="num-${q.id}">${q.id}</div><div class="q-meta" style="flex:1">
+        <div class="q-word">${q.word}</div>
+      </div></div>
+      <input class="answer-input" type="text" id="ans-${q.id}" placeholder="Type your answer" autocomplete="off" autocorrect="off" spellcheck="false" oninput="updateProgress()">
+      <div class="feedback" id="fb-${q.id}"></div>`;
+    form.appendChild(card);
+  });
+  startTimer();
+}
+
+function updateProgress(){
+  let filled=0;
+  questions.forEach(q=>{ const e=document.getElementById(`ans-${q.id}`); if(e&&e.value.trim()!=='') filled++; });
+  document.getElementById('progress-text').textContent=`${filled} / ${TOTAL_Q} answered`;
+  document.getElementById('progress-bar').style.width=`${(filled/TOTAL_Q)*100}%`;
+}
+
+function normalize(str){
+  return str.trim().toLowerCase().replace(/[\s,./·\-()]/g,'');
+}
+
+async function sha256Hex(message){
+  const data = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function submitQuiz(){
+  if(submitted)return;
+  const name=document.getElementById('student-name').value.trim();
+  const period=document.getElementById('student-period').value;
+  if(!name){ document.getElementById('student-name').style.borderColor='var(--red)'; alert('Please enter your name before submitting.'); return; }
+  clearInterval(timerInterval); submitted=true;
+  document.getElementById('submit-btn').disabled=true;
+  let correct=0; const details=[];
+
+  for(const q of questions){
+    const card=document.getElementById(`card-${q.id}`);
+    const numEl=document.getElementById(`num-${q.id}`);
+    const fb=document.getElementById(`fb-${q.id}`);
+    const input=document.getElementById(`ans-${q.id}`);
+    const studentAns=input.value.trim();
+    const studentHash= studentAns==='' ? '' : await sha256Hex(normalize(studentAns));
+    const isOK = studentAns!=='' && q.hashes.includes(studentHash);
+    const displayAns = decodeURIComponent(escape(atob(q.displayB64)));
+
+    input.disabled=true;
+    input.classList.add(isOK?'correct':'incorrect');
+
+    if(isOK){ correct++; card.classList.add('correct'); numEl.classList.add('correct'); fb.className='feedback correct'; fb.innerHTML=`&#10003; Correct! <small>${displayAns}</small>`; }
+    else { card.classList.add('incorrect'); numEl.classList.add('incorrect'); fb.className='feedback incorrect'; fb.innerHTML=`&#10007; Incorrect &mdash; Answer: <strong>${displayAns}</strong>`; }
+    details.push({ qNum:q.id, word:q.word, studentAns: studentAns||'(no answer)', correctAns:displayAns, result:isOK?'O':'X' });
+  }
+
+  const pct=Math.round((correct/TOTAL_Q)*100);
+  const passed=correct>=PASS_SCORE;
+  const mm=String(Math.floor(seconds/60)).padStart(2,'0'), ss=String(seconds%60).padStart(2,'0');
+  const timeStr=`${mm}:${ss}`;
+  document.getElementById('submit-btn').style.display='none';
+  const rs=document.getElementById('results-section'); rs.style.display='block';
+  document.getElementById('res-score').textContent=correct;
+  document.getElementById('res-name').textContent=name;
+  document.getElementById('res-period').textContent=`${period||'No period'} &middot; Time: ${timeStr}`;
+  const banner=document.getElementById('pass-banner');
+  banner.className=`pass-banner ${passed?'pass':'fail'}`;
+  banner.textContent=passed?`PASS — Great work! (${correct}/${TOTAL_Q})`:`FAIL — Please take Quiz B (${correct}/${TOTAL_Q})`;
+  document.getElementById('bd-correct').textContent=correct;
+  document.getElementById('bd-wrong').textContent=TOTAL_Q-correct;
+  document.getElementById('bd-pct').textContent=pct+'%';
+  rs.scrollIntoView({behavior:'smooth'});
+  sendToSheets(name,period,correct,pct,passed,timeStr,details);
+}
+
+function sendToSheets(name,period,score,pct,passed,time,details){
+  if(SHEET_URL.indexOf('REPLACE_WITH')===0){ showSheetStatus('error','⚠️ Google Sheets 연동 URL이 아직 설정되지 않았습니다. (SHEET_URL을 교체해 주세요)'); return; }
+  showSheetStatus('sending','⏳ 결과를 Google Sheets에 저장하는 중...');
+  const now=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+  fetch(SHEET_URL,{ method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name,period,score,pct,passed:passed?'PASS':'FAIL',quizId:QUIZ_ID,time,date:now,details}) })
+  .then(()=>showSheetStatus('success','✅ 결과가 Google Sheets에 저장되었습니다.'))
+  .catch(()=>showSheetStatus('error','⚠️ Sheets 저장 실패'));
+}
+function showSheetStatus(t,m){ const el=document.getElementById('sheet-status'); el.className=`sheet-status ${t}`; el.textContent=m; }
+function reviewAnswers(){ document.querySelector('.q-card').scrollIntoView({behavior:'smooth'}); }
+function retakeQuiz(){ if(confirm('모든 답안이 초기화됩니다. 다시 시작할까요?')) location.reload(); }
+buildQuiz();
+</script>
+</body>
+</html>
